@@ -1,0 +1,15 @@
+import { Router } from 'express';
+import { productController } from '../controllers/productController';
+
+const router = Router();
+
+router.get('/', productController.getAll);
+router.get('/search', productController.search);
+router.get('/ecommerce/active', productController.getActiveForEcommerce);
+router.get('/codigo/:codigo', productController.getByCodigoInterno);
+router.get('/:id', productController.getById);
+router.post('/', productController.create);
+router.put('/:id', productController.update);
+router.delete('/:id', productController.delete);
+
+export default router;
